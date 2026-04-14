@@ -3,13 +3,12 @@
 public partial class Mapper
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Riok.Mapperly", "5.0.0.0")]
-    public partial global::Data.Scenario ModelToEntity(global::Model.Scenario source, global::System.Guid? id)
+    [return: global::System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(source))]
+    public partial global::Data.Scenario? ModelToEntity(global::Model.Scenario? source, global::System.Guid? id)
     {
+        if (source == null)
+            return default;
         var target = new global::Data.Scenario();
-        if (id != null)
-        {
-            target.Id = id.Value;
-        }
         target.Name = source.Name;
         target.Description = source.Description;
         target.AudioFileName = source.AudioFileName;
@@ -29,10 +28,7 @@ public partial class Mapper
     private global::Data.ScenarioAction MapToScenarioAction(global::Model.ScenarioAction source)
     {
         var target = new global::Data.ScenarioAction();
-        if (id != null)
-        {
-            target.Id = id.Value;
-        }
+        target.Id = source.Id;
         target.Name = source.Name;
         target.Type = source.Type;
         target.Required = source.Required;
